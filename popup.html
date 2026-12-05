@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Echo — Prompt Compressor</title>
+    <link rel="icon" type="image/png" href="icons/icon-32.png">
+    <link rel="stylesheet" href="popup.css">
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <main class="popup">
+      <header>
+        <div class="brand">
+          <svg class="brand-icon" width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="17" height="17" rx="3" stroke="currentColor" stroke-width="2"/>
+            <rect x="10" y="10" width="17" height="17" rx="3" fill="white" stroke="currentColor" stroke-width="2"/>
+          </svg>
+          <h1>Echo</h1>
+        </div>
+        <p class="subtitle">Less text. Keep what matters.</p>
+      </header>
+
+      <form id="prompt-form">
+        <label for="prompt-input">Your prompt</label>
+        <textarea id="prompt-input" placeholder="Paste the prompt you want to shorten…" maxlength="20000" spellcheck="false" autofocus required></textarea>
+        <div class="compression-control">
+          <label for="compression-rate">Target length</label>
+          <div class="percentage-field">
+            <input id="compression-rate" type="number" min="10" max="100" step="1" value="50" aria-describedby="rate-help" required>
+            <span aria-hidden="true">%</span>
+          </div>
+        </div>
+        <span id="rate-help" class="sr-only">Percentage of the original prompt to keep, from 10 to 100. The result is approximate.</span>
+        <button class="primary-button" type="submit" title="Compress prompt (Ctrl/Cmd+Enter)">Compress prompt</button>
+      </form>
+
+      <section class="result" aria-labelledby="output-label">
+        <div class="result-heading">
+          <label id="output-label" for="prompt-output">Compressed prompt</label>
+          <button id="copy-button" class="copy-button" type="button" disabled>Copy</button>
+        </div>
+        <textarea id="prompt-output" readonly placeholder="Your shorter prompt will appear here." spellcheck="false"></textarea>
+      </section>
+
+      <p id="footer" class="footer">Processed on this device with LLMLingua-2.</p>
+      <p id="status" class="sr-only" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
